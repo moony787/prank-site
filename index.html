@@ -202,27 +202,32 @@ html
       tailEl.textContent = "brav.";
     }
 
-    // ▼▼▼ HIER DEINE URL EINTRAGEN ▼▼▼
-    const FOX_URL = "https://www.pornhub.com/model/sweetie-fox";
-    // ▲▲▲ HIER DEINE URL EINTRAGEN ▲▲▲
-
     const box = document.querySelector("#good .box");
-    const oldLink = document.getElementById("foxlink");
-    if (oldLink) oldLink.remove();
+    const oldLinks = document.getElementById("linkwrap");
+    if (oldLinks) oldLinks.remove();
 
-    const link = document.createElement("a");
-    link.id = "foxlink";
-    link.href = FOX_URL;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "→ Sweetie Fox auf Pornhub";
-    link.style.cssText =
-      "display:inline-block;margin-top:22px;padding:12px 24px;" +
-      "font-size:18px;font-weight:600;color:#fff;background:#e91e63;" +
-      "border-radius:8px;text-decoration:none;";
-    link.addEventListener("mouseenter", () => { link.style.background = "#c2185b"; });
-    link.addEventListener("mouseleave", () => { link.style.background = "#e91e63"; });
-    box.appendChild(link);
+    const wrap = document.createElement("div");
+    wrap.id = "linkwrap";
+    wrap.style.cssText = "margin-top:22px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;";
+
+    function makeBtn(label, url, color) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = label;
+      a.style.cssText =
+        "display:inline-block;padding:12px 24px;" +
+        "font-size:18px;font-weight:600;color:#fff;background:" + color + ";" +
+        "border-radius:8px;text-decoration:none;";
+      a.addEventListener("mouseenter", () => { a.style.opacity = "0.85"; });
+      a.addEventListener("mouseleave", () => { a.style.opacity = "1"; });
+      return a;
+    }
+
+    wrap.appendChild(makeBtn("→ Papaplatte", "https://www.youtube.com/watch?v=Aq5WXmQQooo", "#e91e63"));
+    wrap.appendChild(makeBtn("→ BastiGHG", "https://www.youtube.com/@BastiGHG", "#ff9800"));
+    box.appendChild(wrap);
 
     document.getElementById("good").style.display = "flex";
 
