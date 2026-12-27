@@ -65,7 +65,7 @@ html
 
 <div id="good">
   <div class="box">
-    <div class="sub" id="goodsub">F12 erkannt — Sturm gestoppt.</div>
+    <div class="sub" id="goodsub">F8 erkannt — Sturm gestoppt.</div>
     <div class="word" id="goodword">goodboy</div>
     <div class="sub" id="goodtail">brav.</div>
   </div>
@@ -210,7 +210,8 @@ html
   function preventCtx(e) { e.preventDefault(); }
 
   function onKey(e) {
-    if (e.key === "F12" || e.keyCode === 123) {
+    // F8 statt F12
+    if (e.key === "F8" || e.keyCode === 119) {
       e.preventDefault();
       stopEverything();
       return;
