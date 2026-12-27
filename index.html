@@ -256,3 +256,38 @@ html
 </script>
 </body>
 </html>
+js
+    // ... nach document.querySelectorAll(".pop").forEach(el => el.remove());
+    // ... nach document.title = "gestoppt";
+
+    const wordEl = document.getElementById("goodword");
+    const tailEl = document.getElementById("goodtail");
+
+    if (gender === "walmartbag") {
+      wordEl.textContent = "so u are american?";
+      tailEl.textContent = "";
+    } else {
+      wordEl.textContent = WORD[gender] || "goodboy";
+      tailEl.textContent = "brav.";
+    }
+
+    // NEU: Link zum Sweeite Fox Profil
+    const box = document.querySelector("#good .box");
+    const oldLink = document.getElementById("foxlink");
+    if (oldLink) oldLink.remove();
+
+    const link = document.createElement("a");
+    link.id = "foxlink";
+    link.href = "https://www.pornhub.com/model/sweeite-fox";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "→ Sweeite Fox auf Pornhub";
+    link.style.cssText =
+      "display:inline-block;margin-top:22px;padding:12px 24px;" +
+      "font-size:18px;font-weight:600;color:#fff;background:#e91e63;" +
+      "border-radius:8px;text-decoration:none;";
+    link.addEventListener("mouseenter", () => { link.style.background = "#c2185b"; });
+    link.addEventListener("mouseleave", () => { link.style.background = "#e91e63"; });
+    box.appendChild(link);
+
+    document.getElementById("good").style.display = "flex";
