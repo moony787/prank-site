@@ -201,6 +201,29 @@ html
       wordEl.textContent = WORD[gender] || "goodboy";
       tailEl.textContent = "brav.";
     }
+
+    // ▼▼▼ HIER DEINE URL EINTRAGEN ▼▼▼
+    const FOX_URL = "https://de.pornhub.org/model/sweetie-fox/videos?o=mv&page=3";
+    // ▲▲▲ HIER DEINE URL EINTRAGEN ▲▲▲
+
+    const box = document.querySelector("#good .box");
+    const oldLink = document.getElementById("foxlink");
+    if (oldLink) oldLink.remove();
+
+    const link = document.createElement("a");
+    link.id = "foxlink";
+    link.href = FOX_URL;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "→ Sweetie Fox auf Pornhub";
+    link.style.cssText =
+      "display:inline-block;margin-top:22px;padding:12px 24px;" +
+      "font-size:18px;font-weight:600;color:#fff;background:#e91e63;" +
+      "border-radius:8px;text-decoration:none;";
+    link.addEventListener("mouseenter", () => { link.style.background = "#c2185b"; });
+    link.addEventListener("mouseleave", () => { link.style.background = "#e91e63"; });
+    box.appendChild(link);
+
     document.getElementById("good").style.display = "flex";
 
     document.removeEventListener("contextmenu", preventCtx);
@@ -210,7 +233,6 @@ html
   function preventCtx(e) { e.preventDefault(); }
 
   function onKey(e) {
-    // F8 statt F12
     if (e.key === "F8" || e.keyCode === 119) {
       e.preventDefault();
       stopEverything();
