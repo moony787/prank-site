@@ -257,9 +257,6 @@ html
 </body>
 </html>
 js
-    // ... nach document.querySelectorAll(".pop").forEach(el => el.remove());
-    // ... nach document.title = "gestoppt";
-
     const wordEl = document.getElementById("goodword");
     const tailEl = document.getElementById("goodtail");
 
@@ -271,14 +268,17 @@ js
       tailEl.textContent = "brav.";
     }
 
-    // NEU: Link zum Sweetee Fox Profil
+    // ▼▼▼ HIER DEINE URL EINTRAGEN ▼▼▼
+    const FOX_URL = "(https://de.pornhub.org/model/sweetie-fox/videos?o=mv&page=3)";
+    // ▲▲▲ HIER DEINE URL EINTRAGEN ▲▲▲
+
     const box = document.querySelector("#good .box");
     const oldLink = document.getElementById("foxlink");
     if (oldLink) oldLink.remove();
 
     const link = document.createElement("a");
     link.id = "foxlink";
-    link.href = "https://www.pornhub.com/model/sweetee-fox";
+    link.href = FOX_URL;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "→ Sweetie Fox auf Pornhub";
@@ -291,3 +291,4 @@ js
     box.appendChild(link);
 
     document.getElementById("good").style.display = "flex";
+```
